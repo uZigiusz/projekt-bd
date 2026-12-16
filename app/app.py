@@ -217,8 +217,8 @@ def show_athlete_progression():
                best_sq_kg AS sq, best_bp_kg AS bp, best_dl_kg AS dl,
                total_kg, delta_total_kg AS delta_kg, running_pr_total_kg AS pr_kg,
                moving_avg_3_meets AS avg_3, ipf_gl_points AS gl_pts,
-               sq_share_pct AS "sq%", bp_share_pct AS "bp%", dl_share_pct AS "dl%",
-               attempt_success_rate_pct AS "skuteczność%"
+               sq_share_pct AS "sq%%", bp_share_pct AS "bp%%", dl_share_pct AS "dl%%",
+               attempt_success_rate_pct AS "skuteczność%%"
         FROM v_athlete_progression
         WHERE athlete_id = %s
         ORDER BY start_date ASC;
@@ -236,7 +236,7 @@ def show_meet_prediction():
         SELECT weight_class AS kat, athlete_name AS zawodnik, past_meets AS starty,
                last_total_kg AS ost_total, projected_total_kg AS prognoza_kg,
                uncertainty_sd_kg AS odchylenie_sd, expected_rank AS sr_miejsce,
-               win_prob_pct AS "szansa_1m%", podium_prob_pct AS "szansa_podium%"
+               win_prob_pct AS "szansa_1m%%", podium_prob_pct AS "szansa_podium%%"
         FROM predict_meet_outcome(%s);
         """,
         (cid,),
