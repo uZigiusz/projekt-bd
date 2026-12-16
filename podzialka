@@ -1,0 +1,12 @@
+powerlifting_meet_system/
+├── sql/
+│   ├── 01_schema.sql      # Osoba 1: 7 tabel w 3NF, więzy CHECK/UNIQUE/FK, indeksy
+│   ├── 02_triggers.sql    # Osoba 2: Triggery PL/pgSQL, reguły IPF, audyt, wzór IPF GL
+│   ├── 03_analytics.sql   # Osoba 3: VIEW kolejki, MATERIALIZED VIEW, progresja i predykcja miejsc
+│   └── 04_roles.sql       # Osoba 1: Role PostgreSQL (organizer, table_official, athlete)
+├── app/
+│   ├── db.py              # Osoba 4: Wspólna konfiguracja połączenia z bazą
+│   ├── seed.py            # Osoba 1: Generator danych historycznych i nadchodzących zawodów
+│   ├── app.py             # Osoba 4: Główna aplikacja CLI (obsługa na żywo + analityka)
+│   └── cron_jobs.py       # Osoba 4: Zdarzenie okresowe (zamykanie zapisów + wysyłka maili)
+└── requirements.txt
