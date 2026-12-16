@@ -1,0 +1,32 @@
+Utworzenie bazy i załadowanie wszystkich skryptów SQL:
+
+createdb -U postgres powerlifting_db
+
+psql -U postgres -d powerlifting_db -f sql/01_schema.sql
+psql -U postgres -d powerlifting_db -f sql/02_triggers.sql
+psql -U postgres -d powerlifting_db -f sql/03_analytics.sql
+psql -U postgres -d powerlifting_db -f sql/04_roles.sql
+
+
+Instalacja zależności Pythona i zasilenie danymi historycznymi:
+
+pip install -r requirements.txt
+export PGUSER=postgres PGPASSWORD=twoje_haslo PGDATABASE=powerlifting_db
+
+python3 app/seed.py
+
+
+Uruchomienie aplikacji i skryptu cyklicznego:
+
+python3 app/app.py
+python3 app/cron_jobs.py
+
+Gotowy scenariusz prezentacji dla prowadzącego (3 minuty):
+
+Odpalasz opcję 7 (Progresja zawodnika) dla Jana Kowalskiego (ID=1) — od razu widać jego przyrosty z zawodów na zawody (delta_kg), życiówkę (pr_kg), średnią z 3 startów i procentowy rozkład bojów.
+
+Odpalasz opcję 8 (Prognoza Totalu i szans na miejsca) dla Mistrzostw Polski 2027 — PostgreSQL na żywo liczy regresję liniową po historii startów i puszcza 1000 symulacji Monte Carlo, zwracając przewidywany Total, średnie miejsce oraz % szans na 1. miejsce i podium w każdej kategorii wagowej.
+
+Odpalasz opcję 4 (Ważenie) i wpisujesz np. 84.2 kg zawodnikowi zapisanemu do -83 kg — baza automatycznie przenosi go do -93 kg i tworzy 9 rekordów podejść.
+
+Odpalasz opcję 5 (Ocena podejścia) i próbujesz wpisać mniejszy ciężar w 2. podejściu niż w 1. — trigger natychmiast blokuje błąd regułą IPF, a po poprawnym wpisie automatycznie loguje zmianę (opcja 9) i przelicza punkty IPF GL w widoku zmaterializowanym (opcja 6).
